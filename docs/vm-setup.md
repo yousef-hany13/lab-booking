@@ -1,6 +1,6 @@
-#####
-problem and solution in vm
 ######
+problem and solution in vm
+#######
 
 # Stage 1: Virtual Machine Deployment
 

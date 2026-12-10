@@ -1,0 +1,25 @@
+## How to Run
+
+### Requirements
+- Docker Desktop (running) or Docker Engine
+- Git (on Windows use Git Bash, not PowerShell)
+
+### Stage 2: Containers
+```bash
+git clone https://github.com/yousef-hany13/lab-booking
+cd lab-booking
+bash docker/run-stage2.sh
+```
+Type a database password when asked and remember it.
+Then open http://localhost:8080
+
+### Stop and clean up
+```bash
+docker rm -f web db
+docker volume rm pgdata    # deletes all bookings
+```
+
+### Troubleshooting
+- Error `\r: command not found`: run `sed -i 's/\r$//' docker/run-stage2.sh`
+- Page shows 500 after changing the password: remove the volume (see above) and run again
+- Port 8080 busy: stop the other program using it

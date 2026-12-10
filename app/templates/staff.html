@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <div class="bar">
+    <h2>Daily list</h2>
+    <form method="get" class="filters"><input type="date" name="date" value="{{ day }}" onchange="this.form.submit()"></form>
+  </div>
+  <p class="summary"><b>{{ rows|length }}</b> of {{ capacity }} slots booked ({{ used }}% used)</p>
+  <div class="meter"><span style="width: {{ used }}%"></span></div>
+  <div class="scroll">
+  <table class="list">
+    <tr><th>Time</th><th>Resource</th><th>Location</th><th>Student</th><th>ID</th><th>Purpose</th><th></th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.slot_time }}</td><td>{{ r.resource }}</td><td>{{ r.location }}</td>
+      <td>{{ r.student_name }}</td><td>{{ r.student_id }}</td><td>{{ r.purpose }}</td>
+      <td><form method="post" action="/staff/cancel/{{ r.id }}" class="inline">
+        <input type="hidden" name="date" value="{{ day }}"><button class="ghost">Remove</button></form></td></tr>
+    {% else %}<tr><td colspan="7">Nothing booked for this day.</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}

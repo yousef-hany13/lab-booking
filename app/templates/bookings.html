@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+{% if ok and ok != 'cancelled' %}<p class="msg good">Booking confirmed. Your cancellation code is <b>{{ ok }}</b>. Keep it, you need it to cancel.</p>{% endif %}
+{% if ok == 'cancelled' %}<p class="msg good">Booking cancelled. The slot is free again.</p>{% endif %}
+{% if err %}<p class="msg bad">{{ err }}</p>{% endif %}
+<section class="card">
+  <div class="bar">
+    <h2>Upcoming bookings</h2>
+    <form method="get" class="filters">
+      <input type="date" name="date" value="{{ day }}" onchange="this.form.submit()">
+      {% if day %}<a href="/bookings">Show all dates</a>{% endif %}
+    </form>
+  </div>
+  <div class="scroll">
+  <table class="list">
+    <tr><th>Date</th><th>Time</th><th>Resource</th><th>Student</th><th>Purpose</th><th>Cancel</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.slot_date }}</td><td>{{ r.slot_time }}</td><td>{{ r.resource }}</td>
+      <td>{{ r.student_name }}</td><td>{{ r.purpose }}</td>
+      <td><form method="post" action="/cancel/{{ r.id }}" class="inline">
+        <input name="code" placeholder="Code" maxlength="8" required><button class="ghost">Cancel</button></form></td>
+    </tr>
+    {% else %}<tr><td colspan="6">No bookings yet. <a href="/">Reserve the first slot.</a></td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}

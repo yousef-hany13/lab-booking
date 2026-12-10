@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+{% if err %}<p class="msg bad">{{ err }}</p>{% endif %}
+<div class="layout">
+  <section class="card">
+    <div class="bar">
+      <h2>Availability</h2>
+      <form method="get" class="filters">
+        <input type="date" name="date" value="{{ day }}" min="{{ today }}" max="{{ max_day }}" onchange="this.form.submit()">
+        <select name="kind" onchange="this.form.submit()">
+          <option value="">All types</option>
+          {% for k in kinds %}<option value="{{ k }}" {{ 'selected' if k == kind }}>{{ k }}</option>{% endfor %}
+        </select>
+      </form>
+    </div>
+    <div class="scroll">
+      <table class="grid">
+        <tr><th>Resource</th>{% for s in slots %}<th>{{ s }}</th>{% endfor %}</tr>
+        {% for r in resources %}
+        <tr>
+          <td><strong>{{ r.name }}</strong><small>{{ r.kind }}, {{ r.location }}</small></td>
+          {% for s in slots %}
+            {% if (r.id, s) in taken %}<td class="busy">Booked</td>
+            {% else %}<td><a class="free {{ 'sel' if r.id == rid and s == slot }}" href="{{ url_for('index', date=day, kind=kind, rid=r.id, slot=s) }}#book">Free</a></td>{% endif %}
+          {% endfor %}
+        </tr>
+        {% else %}<tr><td colspan="6">No resources of this type.</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="book">
+    <h2>Reserve a slot</h2>
+    <form method="post" action="/book" class="stack">
+      <label>Resource
+        <select name="resource_id" required>
+          {% for r in all_resources %}<option value="{{ r.id }}" {{ 'selected' if r.id == rid }}>{{ r.name }}</option>{% endfor %}
+        </select></label>
+      <label>Date <input type="date" name="date" value="{{ day }}" min="{{ today }}" max="{{ max_day }}" required></label>
+      <label>Time slot
+        <select name="slot">{% for s in slots %}<option {{ 'selected' if s == slot }}>{{ s }}</option>{% endfor %}</select></label>
+      <label>Full name <input name="student" maxlength="100" required></label>
+      <label>Student ID <input name="student_id" maxlength="20" required></label>
+      <label>Purpose <input name="purpose" maxlength="200" placeholder="Lab 4 circuit test"></label>
+      <button>Reserve slot</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

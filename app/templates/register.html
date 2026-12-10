@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+  <h2>Create a student account</h2>
+  <form method="post" class="stack">
+    <label>Full name <input name="full_name" maxlength="100" required></label>
+    <label>Student ID <input name="student_id" maxlength="20" required></label>
+    <label>Username <input name="username" maxlength="40" required></label>
+    <label>Password (6 characters or more) <input type="password" name="password" minlength="6" required></label>
+    <button>Create account</button>
+  </form>
+</section>
+{% endblock %}

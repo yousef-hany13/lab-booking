@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Users</h2>
+  <div class="scroll">
+  <table class="list">
+    <tr><th>Username</th><th>Name</th><th>Student ID</th><th>Role</th><th></th></tr>
+    {% for u in rows %}
+    <tr><td>{{ u.username }}</td><td>{{ u.full_name }}</td><td>{{ u.student_id }}</td>
+      <form method="post" action="/admin/users/{{ u.id }}/role">
+      <td><select name="role" {{ 'disabled' if u.id == user.id }}>{% for r in roles %}<option {{ 'selected' if r == u.role }}>{{ r }}</option>{% endfor %}</select></td>
+      <td>{% if u.id != user.id %}<button class="ghost">Save role</button>{% else %}You{% endif %}</td></form></tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}

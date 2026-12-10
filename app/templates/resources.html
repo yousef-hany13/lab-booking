@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Add a resource</h2>
+  <form method="post" class="addgrid">
+    <input name="name" placeholder="Name, e.g. Oscilloscope 2" maxlength="100" required>
+    <select name="kind">{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select>
+    <input name="location" placeholder="Location, e.g. Lab A" maxlength="60">
+    <input name="description" placeholder="Short description">
+    <button>Add resource</button>
+  </form>
+  <div class="scroll">
+  <table class="list">
+    <tr><th>Name</th><th>Type</th><th>Location</th><th>Upcoming</th><th>Status</th><th></th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.name }}</td><td>{{ r.kind }}</td><td>{{ r.location }}</td><td>{{ r.upcoming }}</td>
+      <td><span class="pill {{ '' if r.active else 'off' }}">{{ 'Open' if r.active else 'Disabled' }}</span></td>
+      <td><form method="post" action="/admin/resources/{{ r.id }}/toggle" class="inline"><button class="ghost">{{ 'Disable' if r.active else 'Enable' }}</button></form></td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}

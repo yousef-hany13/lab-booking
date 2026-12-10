@@ -110,3 +110,13 @@ Open `http://<VM-IP>`:
 - [ ![alt text](image-4.png)] Booking page in the host browser
 - [ ![alt text](image-5.png)] "Already booked" message
 - [ ![alt text](image-3.png)] `systemctl status app` and `nginx`
+
+
+
+
+
+
+nvironment=DB_PASSWORD=Lab12345
+Environment=SECRET_KEY=38e8682a9677a3316f5879a2fa16711e
+Environment=ADMIN_PASSWORD=Admin12345
+

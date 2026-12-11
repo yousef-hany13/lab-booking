@@ -53,4 +53,4 @@ for _ in $(seq 1 30); do
 done
 
 echo "The app did not answer on port 8080. Run: docker logs web" >&2
-exit 1
+exit 1 

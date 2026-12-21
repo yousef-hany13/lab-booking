@@ -1,0 +1,16 @@
+how to run kubernets
+
+####
+kubectl port-forward svc/lab-booking-svc 8081:5000
+
+
+http://localhost:8081
+####
+
+
+kubectl get nodes
+kubectl get pods -o wide
+kubectl get svc lab-booking-svc
+kubectl get configmap lab-config
+kubectl get secret db-secret
+kubectl get deployment lab-booking
